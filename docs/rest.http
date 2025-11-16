@@ -1,9 +1,11 @@
-GET http://localhost:3000/
+POST http://localhost:3000/campaigns
+
+{
+  "Name": "eddadfu",
+  "Content": "Welcome to Anny's campaign!",
+  "emails": ["caetasousa@gmail.com"]
+}
 
 ###
 
-POST http://localhost:3000/product
-
-{
-  "Name": "Anny"
-}
+GET http://localhost:3000/campaigns

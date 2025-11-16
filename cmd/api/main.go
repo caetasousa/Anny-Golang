@@ -2,46 +2,32 @@ package main
 
 import (
 	//"encoding/json"
+
+	"anny/internal/domain/campaign"
+	"anny/internal/endpoints"
+	"anny/internal/infrastructure/database"
+
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/go-chi/render"
+	"github.com/go-chi/chi/v5/middleware"
 )
-
-type product struct {
-	ID   string
-	Name string
-}
 
 func main() {
 	r := chi.NewRouter()
-	r.Use(myMiddleware)
-	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
-		println("Endpoint dad app")
-		w.Write([]byte("Hello, World!"))
-	})
+	r.Use(middleware.RequestID)
+	r.Use(middleware.Logger)
+	r.Use(middleware.Recoverer)
+	r.Use(middleware.RealIP)
 
-	r.Get("/json", func(w http.ResponseWriter, r *http.Request) {
-		//w.Header().Set("Content-Type", "application/json")
-		obj := map[string]string{"message": "OIii, JSON!"}
-		// objJson, _ := json.Marshal(obj)
-		// w.Write(objJson)
-		render.JSON(w, r, obj)
-	})
-	r.Post("/product", func(w http.ResponseWriter, r *http.Request) {
-		var product product
-		render.DecodeJSON(r.Body, &product)
-		product.ID = "12345"
-		render.JSON(w, r, product)
-	})
+	service := campaign.Service{
+		Repository: &database.CampaignRepository{},
+	}
+	handler := endpoints.Handler{
+		CampaignService: service,
+	}
+	r.Post("/campaigns", endpoints.HandlerError(handler.CampaignPost))
+	r.Get("/campaigns", endpoints.HandlerError(handler.CampaignGet))
 
 	http.ListenAndServe(":3000", r)
-}
-
-func myMiddleware(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		println("before")
-		next.ServeHTTP(w, r)
-		println("after")
-	})
 }
