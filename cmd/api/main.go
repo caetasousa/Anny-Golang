@@ -20,14 +20,14 @@ func main() {
 	r.Use(middleware.Recoverer)
 	r.Use(middleware.RealIP)
 
-	service := campaign.Service{
+	service := campaign.ServiceImp{
 		Repository: &database.CampaignRepository{},
 	}
 	handler := endpoints.Handler{
-		CampaignService: service,
+		CampaignService: &service,
 	}
 	r.Post("/campaigns", endpoints.HandlerError(handler.CampaignPost))
-	r.Get("/campaigns", endpoints.HandlerError(handler.CampaignGet))
+	r.Get("/campaigns/{id}", endpoints.HandlerError(handler.CampaignGetById))
 
 	http.ListenAndServe(":3000", r)
 }

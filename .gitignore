@@ -1,0 +1,36 @@
+# Binários para programas e plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+*.out
+
+# Diretórios de dependências (descomente a linha abaixo para incluir no git)
+# vendor/
+
+# Arquivos de configuração local e variáveis de ambiente
+.env
+
+# Arquivos de banco de dados locais (usados com SQLite, por exemplo)
+# Se você usa outro banco de dados (MySQL, Postgres), esta linha pode não ser necessária,
+# mas se o arquivo do DB for local, ignore-o.
+*.db
+*.sqlite
+*.sqlite3
+
+# DIRETÓRIO ADICIONADO PARA RESOLVER O ERRO DE PERMISSÃO (DADOS DO DOCKER)
+data/ 
+
+# Diretórios de build ou temporários
+/bin/
+/pkg/
+
+# Arquivos e diretórios específicos de IDEs e sistemas operacionais
+.idea/         # Para usuários do GoLand/IntelliJ
+.vscode/       # Para usuários do VS Code (opcional, pode conter configs úteis)
+.DS_Store      # Arquivos do macOS
+Thumbs.db      # Arquivos do Windows

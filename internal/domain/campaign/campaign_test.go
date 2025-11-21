@@ -65,3 +65,10 @@ func Test_NewCampaign_MustValidateContacts(t *testing.T) {
 
 	assert.Equal("email must be a valid email address", err.Error())
 }
+
+func Test_NewCapaign_MustStatusWithPending(t *testing.T) {
+	assert := assert.New(t)
+	campaign, _ := NewCampaign(name, content, contacts)
+
+	assert.Equal(Pending, campaign.Status)
+}
