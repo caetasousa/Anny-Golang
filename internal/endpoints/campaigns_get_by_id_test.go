@@ -2,7 +2,7 @@ package endpoints
 
 import (
 	"anny/internal/contract"
-	internalmock "anny/internal/test/mock"
+	internalmock "anny/internal/test/interanl-mock"
 	"errors"
 	"net/http"
 	"net/http/httptest"

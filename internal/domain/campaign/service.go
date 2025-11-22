@@ -3,11 +3,13 @@ package campaign
 import (
 	"anny/internal/contract"
 	internalerrors "anny/internal/internalErrors"
+	"errors"
 )
 
 type Service interface {
 	Create(newCampaign contract.NewCampaignRequest) (string, error)
 	GetBy(id string) (*contract.CampaignResponse, error)
+	Delete(id string) error
 }
 
 type ServiceImp struct {
@@ -21,7 +23,7 @@ func (s *ServiceImp) Create(newCampaign contract.NewCampaignRequest) (string, er
 		return "", err
 	}
 
-	err = s.Repository.Save(capaign)
+	err = s.Repository.Create(capaign)
 	if err != nil {
 		return "", internalerrors.ErrInternal
 	}
@@ -31,8 +33,9 @@ func (s *ServiceImp) Create(newCampaign contract.NewCampaignRequest) (string, er
 
 func (s *ServiceImp) GetBy(id string) (*contract.CampaignResponse, error) {
 	campaign, err := s.Repository.GetBy(id)
+	
 	if err != nil {
-		return nil, internalerrors.ErrInternal
+		return nil, internalerrors.ProcessErrorToReturn(err)
 	}
 
 	return &contract.CampaignResponse{
@@ -40,5 +43,25 @@ func (s *ServiceImp) GetBy(id string) (*contract.CampaignResponse, error) {
 		Name:    campaign.Name,
 		Content: campaign.Content,
 		Status:  campaign.Status,
+		AmountOfEmails: len(campaign.Contacts),
 	}, nil
+}
+
+func (s *ServiceImp) Delete(id string) error {
+	campaign, err := s.Repository.GetBy(id)
+
+	if err != nil {
+		return internalerrors.ProcessErrorToReturn(err)
+	}
+
+	if campaign.Status != Pending {
+		return errors.New("Campaign status invalid")
+	}
+
+	campaign.Delete()
+	err = s.Repository.Delete(campaign)
+	if err != nil {
+		return internalerrors.ErrInternal
+	}
+	return nil
 }

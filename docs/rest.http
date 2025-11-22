@@ -1,11 +1,18 @@
 POST http://localhost:3000/campaigns
 
 {
-  "Name": "eddadfu",
+  "Name": "eduardo",
   "Content": "Welcome to Anny's campaign!",
   "emails": ["caetasousa@gmail.com"]
 }
 
 ###
 
-GET http://localhost:3000/campaigns
+GET http://localhost:3000/campaigns/d4ggisp14a3mt9cfq4p0
+
+###
+
+PATCH http://localhost:3000/campaigns/cancel/d4gdjgh14a3klj64ssa0
+
+###
+DELETE http://localhost:3000/campaigns/delete/d4ggisp14a3mt9cfq4p0

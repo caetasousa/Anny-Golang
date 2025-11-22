@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
-	internaalmock "anny/internal/test/mock"
+	internaalmock "anny/internal/test/interanl-mock"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
