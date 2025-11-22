@@ -34,6 +34,8 @@ services:
     command: ["start-dev"]
     ports:
       - "8081:8080"
+    volumes:
+      - ./data/keycloak:/opt/keycloak/data
     networks:
       - default
 
@@ -47,3 +49,8 @@ networks:
 
 # tambem foi preciso dar permissao de escrita na pasta data com o comando:
 # sudo chmod -R 777 ./data/pgadmin
+
+#Pro keyycloak persistir na pasta data necessitaa dos seguintes comandos
+# sudo mkdir -p ./data/keycloak
+# sudo chown -R 1000:1000 ./data/keycloak
+# sudo chmod -R 775 ./data/keycloak

@@ -1,14 +1,14 @@
 POST http://localhost:3000/campaigns
 
 {
-  "Name": "eduardo",
+  "Name": "eduardo caetano",
   "Content": "Welcome to Anny's campaign!",
-  "emails": ["caetasousa@gmail.com"]
+  "emails": ["caetasousa@gmail.com", "edu@gmail.com", "joao@gmail.com"]
 }
 
 ###
 
-GET http://localhost:3000/campaigns/d4ggisp14a3mt9cfq4p0
+GET http://localhost:3000/campaigns/d4h1sap14a3lvp681cfg
 
 ###
 
@@ -16,3 +16,13 @@ PATCH http://localhost:3000/campaigns/cancel/d4gdjgh14a3klj64ssa0
 
 ###
 DELETE http://localhost:3000/campaigns/delete/d4ggisp14a3mt9cfq4p0
+
+###
+
+POST http://localhost:8081/realms/Anny/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=anny&client_secret=rI8qfMJrvXWwOsaxEOX6y7iXoMZkAYgM&grant_type=client_credentials
+
+
+
