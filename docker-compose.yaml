@@ -23,21 +23,28 @@ services:
       - 8080:80
     volumes:
       - ./data/pgadmin:/var/lib/pgadmin
-  keycloak:
-    image: quay.io/keycloak/keycloak:26.4.5
-    container_name: keycloak
+
+  dcs-keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: dcs-keycloak
     restart: always
+    depends_on:
+      - dcs-postgres
+      - dcs-pgadmin
     environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
-      KC_DB: dev-mem
-    command: ["start-dev"]
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://dcs-postgres:5432/keycloak
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: postgres
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: localhost
+      KC_HTTP_ENABLED: 'true' 
+      KC_HOSTNAME_STRICT_HTTPS: 'false'
+      KC_PROXY: edge
     ports:
-      - "8081:8080"
-    volumes:
-      - ./data/keycloak:/opt/keycloak/data
-    networks:
-      - default
+      - 8180:8080
+    command: start-dev 
 
 networks:
   default:
@@ -49,8 +56,3 @@ networks:
 
 # tambem foi preciso dar permissao de escrita na pasta data com o comando:
 # sudo chmod -R 777 ./data/pgadmin
-
-#Pro keyycloak persistir na pasta data necessitaa dos seguintes comandos
-# sudo mkdir -p ./data/keycloak
-# sudo chown -R 1000:1000 ./data/keycloak
-# sudo chmod -R 775 ./data/keycloak
