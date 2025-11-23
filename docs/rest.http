@@ -21,4 +21,4 @@ DELETE http://localhost:3000/campaigns/delete/d4ggisp14a3mt9cfq4p0
 
 POST http://localhost:8081/realms/anny/protocol/openid-connect/token
 Content-Type: application/x-www-form-urlencoded
-client_id=anny&client_secret=5PPZCRwhmY3Irc8XVAquguKzymSm6Omk&grant_type=client_credentials
+client_id=anny&client_secret=INSIRAAQUISUAKEY&grant_type=client_credentials
